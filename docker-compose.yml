@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  db:
+    image: ankane/pgvector:latest
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: veridas
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  # Backend and Frontend could be added here later, or run locally for dev
+  # backend:
+  #   build: ./backend
+  #   ...
+  
+volumes:
+  postgres_data:
