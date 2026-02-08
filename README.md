@@ -9,6 +9,14 @@ Veridas is an enterprise-grade RAG platform enabling secure chat with internal d
 - **Queue**: Redis + Celery
 - **RAG**: LlamaIndex
 
+## Live Demo
+
+🌐 **Frontend**: [https://veridas.vercel.app](https://veridas.vercel.app)  
+🔧 **Backend API**: [https://veridas-backend.onrender.com](https://veridas-backend.onrender.com)  
+📚 **API Docs**: [https://veridas-backend.onrender.com/docs](https://veridas-backend.onrender.com/docs)
+
+> **Note**: Free tier databases may sleep after inactivity. First request may take 30-60 seconds.
+
 ## Getting Started
 
 ### Prerequisites
@@ -16,11 +24,11 @@ Veridas is an enterprise-grade RAG platform enabling secure chat with internal d
 - Node.js 18+
 - Python 3.11+
 
-### Installation
+### Local Development
 
 1. **Clone the repo**
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/NEBUMARK001/Veridas.git
    cd Veridas
    ```
 
@@ -44,6 +52,10 @@ Veridas is an enterprise-grade RAG platform enabling secure chat with internal d
    npm install
    npm run dev
    ```
+
+## Deployment
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed instructions on deploying to Vercel and Render.
 
 ## Documentation
 See `docs/` for system design and architecture details.

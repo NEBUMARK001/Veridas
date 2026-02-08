@@ -1,0 +1,54 @@
+services:
+  # FastAPI Backend
+  - type: web
+    name: veridas-backend
+    runtime: python
+    buildCommand: "pip install -r backend/requirements.txt"
+    startCommand: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: DATABASE_URL
+        fromDatabase:
+          name: veridas-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: veridas-redis
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+    healthCheckPath: /
+
+  # PostgreSQL Database with pgvector
+  - type: pserv
+    name: veridas-db
+    runtime: docker
+    image: ankane/pgvector:latest
+    disk:
+      name: veridas-db-data
+      mountPath: /var/lib/postgresql/data
+      sizeGB: 1
+    envVars:
+      - key: POSTGRES_DB
+        value: veridas
+      - key: POSTGRES_USER
+        value: postgres
+      - key: POSTGRES_PASSWORD
+        generateValue: true
+
+databases:
+  - name: veridas-db
+    databaseName: veridas
+    user: postgres
+    plan: free
+
+# Redis
+services:
+  - type: redis
+    name: veridas-redis
+    plan: free
+    maxmemoryPolicy: noeviction

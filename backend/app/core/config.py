@@ -1,21 +1,27 @@
 from typing import List, Union
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import AnyHttpUrl, validator
+import secrets
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Veridas"
     API_V1_STR: str = "/api/v1"
     
-    # CORS
+    # CORS - Frontend URL
+    FRONTEND_URL: str = "http://localhost:3000"
     BACKEND_CORS_ORIGINS: List[AnyHttpUrl] = []
 
     @validator("BACKEND_CORS_ORIGINS", pre=True)
-    def assemble_cors_origins(cls, v: Union[str, List[str]]) -> Union[List[str], str]:
+    def assemble_cors_origins(cls, v: Union[str, List[str]], values: dict) -> Union[List[str], str]:
         if isinstance(v, str) and not v.startswith("["):
             return [i.strip() for i in v.split(",")]
-        elif isinstance(v, (list, str)):
+        elif isinstance(v, list):
             return v
-        raise ValueError(v)
+        # If not provided, use FRONTEND_URL
+        frontend_url = values.get("FRONTEND_URL")
+        if frontend_url:
+            return [frontend_url]
+        return []
 
     # Database
     POSTGRES_SERVER: str = "localhost"
@@ -33,8 +39,11 @@ class Settings(BaseSettings):
             f"{values.get('POSTGRES_SERVER')}/{values.get('POSTGRES_DB')}"
         )
 
+    # Redis
+    REDIS_URL: str = "redis://localhost:6379"
+
     # JWT
-    SECRET_KEY: str = "YOUR_SECRET_KEY_HERE_CHANGE_IN_PROD"
+    SECRET_KEY: str = secrets.token_urlsafe(32)
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     

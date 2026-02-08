@@ -7,11 +7,10 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
 
-# Set all CORS enabled origins
-# Set all CORS enabled origins
+# Set CORS enabled origins
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Allow all for dev simplicity
+    allow_origins=[settings.FRONTEND_URL] if settings.FRONTEND_URL else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
